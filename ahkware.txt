@@ -1,0 +1,106 @@
+@echo off
+mode 150, 30
+title Loader
+chcp 65001 >nul
+color 4
+
+:start
+call :banner
+
+:menu
+for /f %%A in ('"prompt $H &echo on &for %%B in (1) do rem"') do set BS=%%A
+echo.
+echo.
+echo         (1) Aim Assist - hold right click to toggle           (5) Coming soon
+echo.         
+echo         (2) Triggerbot - "-" to toggle                        (6) Coming soon
+echo.
+echo         (3) First Person Macro                                (7) Coming soon
+echo.
+echo         (4) Coming soon                                       (8) Coming soon
+set input= 
+set /p input=    ^> 
+if /I "%input%"=="1" goto :aimassist
+if /I "%input%"=="2" goto :tb
+if /I "%input%"=="3" goto :macro
+cls
+
+:banner
+cls
+echo.
+echo.
+echo      ▄▄▄       ██░ ██  ██ ▄█▀ █     █░ ▄▄▄       ██▀███  ▓█████ 
+echo     ▒████▄    ▓██░ ██▒ ██▄█▒ ▓█░ █ ░█░▒████▄    ▓██ ▒ ██▒▓█   ▀ 
+echo     ▒██  ▀█▄  ▒██▀▀██░▓███▄░ ▒█░ █ ░█ ▒██  ▀█▄  ▓██ ░▄█ ▒▒███   
+echo     ░██▄▄▄▄██ ░▓█ ░██ ▓██ █▄ ░█░ █ ░█ ░██▄▄▄▄██ ▒██▀▀█▄  ▒▓█  ▄ 
+echo      ▓█   ▓██▒░▓█▒░██▓▒██▒ █▄░░██▒██▓  ▓█   ▓██▒░██▓ ▒██▒░▒████▒
+echo      ▒▒   ▓▒█░ ▒ ░░▒░▒▒ ▒▒ ▓▒░ ▓░▒ ▒   ▒▒   ▓▒█░░ ▒▓ ░▒▓░░░ ▒░ ░
+echo       ▒   ▒▒ ░ ▒ ░▒░ ░░ ░▒ ▒░  ▒ ░ ░    ▒   ▒▒ ░  ░▒ ░ ▒░ ░ ░  ░
+echo       ░   ▒    ░  ░░ ░░ ░░ ░   ░   ░    ░   ▒     ░░   ░    ░   
+echo           ░  ░ ░  ░  ░░  ░       ░          ░  ░   ░        ░  ░
+echo.
+call :menu
+
+:aimassist
+cls
+echo.
+echo      ▄▄▄       ██▓ ███▄ ▄███▓ ▄▄▄        ██████   ██████  ██▓  ██████ ▄▄▄█████▓
+echo     ▒████▄    ▓██▒▓██▒▀█▀ ██▒▒████▄    ▒██    ▒ ▒██    ▒ ▓██▒▒██    ▒ ▓  ██▒ ▓▒
+echo     ▒██  ▀█▄  ▒██▒▓██    ▓██░▒██  ▀█▄  ░ ▓██▄   ░ ▓██▄   ▒██▒░ ▓██▄   ▒ ▓██░ ▒░
+echo     ░██▄▄▄▄██ ░██░▒██    ▒██ ░██▄▄▄▄██   ▒   ██▒  ▒   ██▒░██░  ▒   ██▒░ ▓██▓ ░ 
+echo      ▓█   ▓██▒░██░▒██▒   ░██▒ ▓█   ▓██▒▒██████▒▒▒██████▒▒░██░▒██████▒▒  ▒██▒ ░ 
+echo     ▒▒   ▓▒█░░▓  ░ ▒░   ░  ░ ▒▒   ▓▒█░▒ ▒▓▒ ▒ ░▒ ▒▓▒ ▒ ░░▓  ▒ ▒▓▒ ▒ ░  ▒ ░░   
+echo       ▒   ▒▒ ░ ▒ ░░  ░      ░  ▒   ▒▒ ░░ ░▒  ░ ░░ ░▒  ░ ░ ▒ ░░ ░▒  ░ ░    ░    
+echo       ░   ▒    ▒ ░░      ░     ░   ▒   ░  ░  ░  ░  ░  ░   ▒ ░░  ░  ░    ░      
+echo           ░  ░ ░         ░         ░  ░      ░        ░   ░        ░          
+echo Do you want to load aim assist? (y/n)
+set input= 
+set /p input=    ^> 
+if /I "%input%"=="y" start "" ".\files\aimassist.ahk"
+if /I "%input%"=="n" goto :start
+cls
+goto :start
+
+:tb
+cls
+echo.
+echo      ▄▄▄█████▓ ▄▄▄▄   
+echo      ▓  ██▒ ▓▒▓█████▄ 
+echo      ▓  ██▒ ▓▒▓█████▄ 
+echo      ▒ ▓██░ ▒░▒██▒ ▄██
+echo      ░ ▓██▓ ░ ▒██░█▀  
+echo        ▒██▒ ░ ░▓█  ▀█▓
+echo       ▒ ░░   ░▒▓███▀▒
+echo         ░    ▒░▒   ░ 
+echo       ░       ░    ░ 
+echo               ░      
+echo                    ░ 
+echo Do you want to load triggerbot? (y/n)
+set input= 
+set /p input=    ^> 
+if /I "%input%"=="y" start "" ".\files\triggerbot.ahk"
+if /I "%input%"=="n" goto :start
+cls
+goto :start
+
+:macro
+cls
+echo.
+echo      ███▄ ▄███▓ ▄▄▄       ▄████▄   ██▀███   ▒█████
+echo     ▓██▒▀█▀ ██▒▒████▄    ▒██▀ ▀█  ▓██ ▒ ██▒▒██▒  ██▒
+echo     ▓██    ▓██░▒██  ▀█▄  ▒▓█    ▄ ▓██ ░▄█ ▒▒██░  ██▒
+echo     ▒██    ▒██ ░██▄▄▄▄██ ▒▓▓▄ ▄██▒▒██▀▀█▄  ▒██   ██░
+echo     ▒██▒   ░██▒ ▓█   ▓██▒▒ ▓███▀ ░░██▓ ▒██▒░ ████▓▒░
+echo     ░ ▒░   ░  ░ ▒▒   ▓▒█░░ ░▒ ▒  ░░ ▒▓ ░▒▓░░ ▒░▒░▒░ 
+echo     ░  ░      ░  ▒   ▒▒ ░  ░  ▒     ░▒ ░ ▒░  ░ ▒ ▒░ 
+echo     ░      ░     ░   ▒   ░          ░░   ░ ░ ░ ░ ░  
+echo            ░         ░  ░░ ░         ░         ░ ░  
+echo                          ░
+  
+echo Do you want to load macro? (y/n)
+set input= 
+set /p input=    ^> 
+if /I "%input%"=="y" start "" ".\files\macro.ahk"
+if /I "%input%"=="n" goto :start
+cls
+goto :start
